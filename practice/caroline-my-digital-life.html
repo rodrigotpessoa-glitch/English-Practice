@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>My Digital Life — Interactive Practice</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f4f6fb}*{box-sizing:border-box}body{margin:0}.wrap{max-width:860px;margin:auto;padding:22px 16px 54px}header{background:#172554;color:#fff;padding:26px;border-radius:18px;margin-bottom:18px}.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;opacity:.8}h1{font-size:clamp(1.65rem,5vw,2.3rem);margin:7px 0}header p{color:#dbeafe;line-height:1.5;margin:0}.panel{background:#fff;border:1px solid #e1e6f0;border-radius:15px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #18264a0a}h2{font-size:1.12rem;margin:0 0 7px}.hint{color:#667085;font-size:.93rem;line-height:1.5;margin:0 0 12px}.q{padding:15px 0;border-top:1px solid #edf0f5}.q:first-of-type{border-top:0}.prompt{font-weight:650;line-height:1.45;margin-bottom:10px}.options{display:grid;gap:8px}button.opt{border:1px solid #ccd4e2;background:#fff;border-radius:10px;padding:11px 13px;text-align:left;font:inherit;cursor:pointer;color:inherit}button.opt:hover{background:#f7f9ff;border-color:#7185c0}button.opt:disabled{opacity:1;cursor:default}button.opt.good{background:#edfbf2;border-color:#18834b}button.opt.bad{background:#fff1f1;border-color:#c24141}.field{width:100%;padding:11px 12px;border:1px solid #ccd4e2;border-radius:10px;font:inherit}.feedback{min-height:22px;margin-top:8px;font-size:.91rem;font-weight:600}.ok{color:#147a43}.no{color:#b42318}.muted{color:#667085}.score{font-weight:700;color:#1d4ed8}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.primary,.secondary{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer}.primary{background:#1d4ed8;color:white}.secondary{background:#e9edf5;color:#26334d}.answerkey{border:1px solid #d7deea;border-radius:12px;padding:14px;background:#fafbfe}.answerkey summary{font-weight:700;cursor:pointer}.answerkey ol{padding-left:22px;line-height:1.6}.footer{text-align:center;color:#778196;font-size:.82rem;margin-top:22px}
+@media(max-width:520px){.wrap{padding:13px 11px 36px}.panel{padding:16px}header{padding:21px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div class="tag">Independent grammar practice · A1+ / emerging A2</div><h1>📱 My Digital Life</h1><p>Practise language for everyday technology, phone habits, apps, social media and online shopping. Work at your own pace and check your answers as you go.</p></header>
+<section class="panel"><h2>How to use this practice</h2><p class="hint">Choose the best option or type your answer. You will receive immediate feedback. Your answers are not sent or stored. Open the answer key at the end when you finish.</p><div class="score" id="score" aria-live="polite">0 correct · 0 answered</div></section>
+<div id="activity"></div>
+<section class="panel"><h2>Answer key</h2><p class="hint">Try the exercises first. Then open the key to check the suggested answers.</p><details class="answerkey"><summary>Show answers</summary><div id="key"></div></details><div class="actions"><button class="secondary" id="reset">Try again</button></div></section>
+<div class="footer">English Practice · Independent study · No account required</div>
+</main>
+<script>
+const sections=[
+{title:"1. Choose the best option",hint:"Think about the time reference and the meaning of each sentence.",items:[
+{type:"choice",p:"I usually _____ my messages before work.",o:["check","am checking","checked"],a:0,e:"Use the present simple for a regular routine."},
+{type:"choice",p:"Yesterday, I _____ a new app to organise my schedule.",o:["download","downloaded","am downloading"],a:1,e:"Yesterday refers to a finished past action: downloaded."},
+{type:"choice",p:"My phone _____ me when I have an important meeting.",o:["remind","reminds","reminded"],a:1,e:"With 'my phone' (it), use reminds in the present simple."},
+{type:"choice",p:"I would like _____ less time on social media.",o:["spend","spending","to spend"],a:2,e:"Use would like + to + base verb."},
+{type:"choice",p:"If my phone stopped working, I _____ my laptop to contact people.",o:["would use","will use","used"],a:0,e:"In this hypothetical situation, use would + base verb."}]},
+{title:"2. Complete the sentences",hint:"Type the correct form of the verb. Capitalisation and final punctuation are not important.",items:[
+{type:"text",p:"Last week, I _____ (order) a product online, but it arrived late.",a:["ordered"],e:"Use the past simple for a finished action last week."},
+{type:"text",p:"She usually _____ (put) her phone on silent during meetings.",a:["puts"],e:"For she/he/it in the present simple, add -s."},
+{type:"text",p:"I would like _____ (find) a more useful budgeting app.",a:["to find"],e:"After would like, use to + base verb."},
+{type:"text",p:"If I had no internet for a day, I _____ (visit) my friends in person.",a:["would visit"],e:"Use would + base verb for the imagined result."}]},
+{title:"3. Correct the mistake",hint:"Each sentence has one grammar mistake. Rewrite the whole sentence correctly.",items:[
+{type:"text",p:"She check her notifications every morning.",a:["she checks her notifications every morning"],e:"She checks — add -s with she in the present simple.",display:"She checks her notifications every morning."},
+{type:"text",p:"I buy a new phone two weeks ago.",a:["i bought a new phone two weeks ago"],e:"Two weeks ago requires the past simple: bought.",display:"I bought a new phone two weeks ago."},
+{type:"text",p:"I would like buying a better pair of headphones.",a:["i would like to buy a better pair of headphones"],e:"Use would like to buy, not would like buying.",display:"I would like to buy a better pair of headphones."},
+{type:"text",p:"If I didn't have social media, I will have more free time.",a:["if i didn't have social media i would have more free time"],e:"In this second conditional structure, use would have.",display:"If I didn't have social media, I would have more free time."}]},
+{title:"4. Rewrite the sentence",hint:"Keep the original meaning and use the expression in brackets.",items:[
+{type:"text",p:"I want to spend less time online. (would like)",a:["i would like to spend less time online"],e:"I would like to spend less time online.",display:"I would like to spend less time online."},
+{type:"text",p:"He checks his emails every morning. (usually)",a:["he usually checks his emails every morning","he checks his emails every morning usually"],e:"He usually checks his emails every morning.",display:"He usually checks his emails every morning."},
+{type:"text",p:"She purchased a new tablet yesterday. (bought)",a:["she bought a new tablet yesterday"],e:"She bought a new tablet yesterday.",display:"She bought a new tablet yesterday."}]},
+{title:"5. Complete the mini text",hint:"Choose the correct verb form in each gap.",items:[
+{type:"choice",p:"Every morning, Julia _____ her calendar before work.",o:["check","checks","checked"],a:1,e:"Every morning describes a routine: checks."},
+{type:"choice",p:"Yesterday, she _____ an online meeting because her phone was on silent.",o:["forget","forgot","forgets"],a:1,e:"Yesterday signals the past simple: forgot."},
+{type:"choice",p:"Now she _____ to organise her notifications better.",o:["wants","wanted","wanting"],a:0,e:"Now describes her current situation: wants."},
+{type:"choice",p:"If she had fewer apps, she _____ less distracted.",o:["feels","felt","would feel"],a:2,e:"Use would + base verb for the result of an unreal or imagined situation."}]}
+];
+let total=0,correct=0,answered=0;
+const root=document.getElementById("activity"),key=document.getElementById("key");
+function update(){document.getElementById("score").textContent=correct+" correct · "+answered+" of "+total+" answered";}
+function norm(s){return s.toLowerCase().trim().replace(/[.!?]/g,"").replace(/\s+/g," ");}
+function showFeedback(el,ok,msg){el.textContent=(ok?"Correct! ":"Not quite. ")+msg;el.className="feedback "+(ok?"ok":"no");}
+function render(){root.innerHTML="";key.innerHTML="";total=0;correct=0;answered=0;
+sections.forEach((section,si)=>{const panel=document.createElement("section");panel.className="panel";const h=document.createElement("h2");h.textContent=section.title;panel.append(h);const hint=document.createElement("p");hint.className="hint";hint.textContent=section.hint;panel.append(hint);
+const keyh=document.createElement("h3");keyh.textContent=section.title;key.append(keyh);const list=document.createElement("ol");
+section.items.forEach((item,qi)=>{total++;const q=document.createElement("div");q.className="q";const p=document.createElement("div");p.className="prompt";p.textContent=(qi+1)+". "+item.p;q.append(p);const fb=document.createElement("div");fb.className="feedback";fb.setAttribute("aria-live","polite");
+if(item.type==="choice"){const opts=document.createElement("div");opts.className="options";item.o.forEach((option,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+i)+". "+option;b.addEventListener("click",()=>{if(b.disabled)return;answered++;const ok=i===item.a;if(ok)correct++;[...opts.children].forEach((el,j)=>{el.disabled=true;if(j===item.a)el.classList.add("good");else if(j===i)el.classList.add("bad");});showFeedback(fb,ok,item.e);update();});opts.append(b);});q.append(opts);
+}else{const input=document.createElement("input");input.className="field";input.type="text";input.placeholder="Type your answer";input.autocomplete="off";const btn=document.createElement("button");btn.className="primary";btn.textContent="Check";btn.addEventListener("click",()=>{if(input.disabled)return;const val=norm(input.value);if(!val){fb.textContent="Type an answer first.";fb.className="feedback no";return;}answered++;const ok=item.a.some(a=>norm(a)===val);if(ok)correct++;input.disabled=true;btn.disabled=true;showFeedback(fb,ok,item.e+(ok?"":(item.display?" Suggested answer: "+item.display:"")));update();});const actions=document.createElement("div");actions.className="actions";actions.append(btn);q.append(input,actions);}
+q.append(fb);panel.append(q);
+const li=document.createElement("li");li.textContent=item.display||item.o?.[item.a]||item.a[0];list.append(li);
+});root.append(panel);key.append(list);});
+update();}
+document.getElementById("reset").addEventListener("click",()=>{document.querySelector("details").open=false;render();});render();
+</script></body></html>
