@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Year Is Coming — Miqueias Practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172033;font:16px system-ui,sans-serif}.wrap{max-width:850px;margin:auto;padding:18px 14px 40px}header{background:#172554;color:white;padding:24px;border-radius:16px}h1{font-size:clamp(1.5rem,5vw,2.1rem);margin:8px 0}header p{color:#dbeafe;line-height:1.5}.card{background:white;border:1px solid #e1e6f0;border-radius:13px;padding:17px;margin:13px 0}.muted{color:#667085;line-height:1.5}.score{color:#1d4ed8;font-weight:750}.prompt{font-weight:650;line-height:1.5;margin-bottom:10px}.opts{display:grid;gap:8px}button{font:inherit;cursor:pointer}.opt{padding:11px;border:1px solid #ccd4e2;border-radius:9px;background:white;text-align:left;color:inherit}.opt:disabled{opacity:1}.good{background:#e9f8ee!important;border-color:#198754!important}.bad{background:#fff0f0!important;border-color:#bd3333!important}.fb{min-height:22px;margin-top:8px;font-size:.9rem}.ok{color:#147a43}.no{color:#b42318}.secondary{border:0;border-radius:9px;padding:11px 14px;font-weight:700;margin-top:10px;background:#e8edf5}@media(min-width:650px){.opts{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main class="wrap">
+<header><div style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase">English Practice · A1 · Miqueias</div><h1>New Year Is Coming! 🎆</h1><p>Family traditions, last year's celebration, plans, invitations and personal goals.</p></header>
+<section class="card"><b>Complete the exercises</b><p class="muted">Choose the best answer for each situation. Questions and answer positions are randomised each time. You will receive immediate feedback. Your answers are not sent or stored.</p><div class="score" id="score">0 correct · 0 of 12 answered</div></section>
+<div id="app"></div><section class="card"><h2>Answer key</h2><details><summary>Show all answers</summary><ol id="key"></ol></details><button class="secondary" onclick="location.reload()">Try again</button></section>
+<script>
+const raw=[
+["Last New Year's Eve, we ___ dinner at my grandparents' house.","had","have","were having","Choose the Simple Past form for a finished event."],
+["My family usually ___ together before midnight.","gets","get","getting","Use the third-person singular form with 'my family'."],
+["Which question asks about a family tradition?","What does your family usually do on New Year's Eve?","What your family usually does on New Year's Eve?","What do your family usually do on New Year's Eve?","Use does + subject + base verb for this singular subject."],
+["You are organising dinner and need help. What is a natural request?","Could you bring a dessert?","Do you bring a dessert yesterday?","You bringing dessert?","A polite request is suitable when organising a shared meal."],
+["Your friend asks where you will celebrate. You have decided to stay at home. What do you say?","I'll spend New Year's Eve at home with my family.","I spent New Year's Eve at home next week.","I spending New Year's Eve at home.","Use a future form for a plan that has already been decided."],
+["You want to invite a friend to your celebration. Which message is best?","Would you like to join us for dinner on the 31st?","Do you joined us for dinner on the 31st?","Are you join us for dinner on the 31st?","Choose a natural invitation."],
+["You promised to bring drinks, but the shop is closed. What is a helpful response?","I'll stop at another shop on my way.","I brought drinks last year.","I don't bring anything tomorrow.","Offer a realistic solution to the problem."],
+["Which sentence describes a past celebration correctly?","We watched the fireworks and then went home.","We watch the fireworks and then went home.","We watched the fireworks and then go home.","Keep both actions in the Simple Past."],
+["You want to save money next year. Which plan is the most practical?","I'll set a monthly budget and track my spending.","I'll buy things whenever I see a discount.","I'll stop thinking about my expenses.","Choose a realistic action that supports the goal."],
+["Your guest has a different food preference. What is a considerate response?","Let's prepare another option so everyone has something to enjoy.","You must eat the same food as everyone.","We should cancel the dinner.","Choose a practical and inclusive solution."],
+["Complete: My parents don't ___ fireworks every year.","watch","watches","watching","After don't, use the base form of the verb."],
+["You are describing a resolution. Which sentence is best?","I'm going to practise English three times a week.","I going practise English three times a week.","I'm going to practising English three times a week.","Use be going to + base verb to express an intention."]
+];
+const qs=raw.map((x)=>{const opts=[x[1],x[2],x[3]].sort(()=>Math.random()-.5);return {q:x[0],opts,a:opts.indexOf(x[1]),why:x[3],show:x[1]}}).sort(()=>Math.random()-.5);
+let done=0,good=0;const app=document.getElementById('app'),key=document.getElementById('key');
+function update(){document.getElementById('score').textContent=good+' correct · '+done+' of '+qs.length+' answered'}
+qs.forEach((q,i)=>{const c=document.createElement('section');c.className='card';const p=document.createElement('div');p.className='prompt';p.textContent=(i+1)+'. '+q.q;const o=document.createElement('div');o.className='opts';const f=document.createElement('div');f.className='fb';q.opts.forEach((v,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+j)+'. '+v;b.onclick=()=>{if(b.disabled)return;[...o.children].forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('good');if(k===j&&j!==q.a)x.classList.add('bad')});done++;if(j===q.a){good++;f.className='fb ok';f.textContent='Correct! '+q.why}else{f.className='fb no';f.textContent='Not quite. '+q.why+' Best answer: '+q.show}update()};o.append(b)});c.append(p,o,f);app.append(c);const li=document.createElement('li');li.textContent=q.show;key.append(li)});update();
+</script></main></body></html>
