@@ -2,11 +2,12 @@
 ENGLISH LEARNING SPACE — OFFICIAL HTML TEMPLATE
 Duplicate this file for each student as: <student-slug>-learning-space.html
 Replace every {{PLACEHOLDER}} with student-specific, student-facing content.
+LANGUAGE RULE: For A0–A1, write the welcome and all section/link descriptions in clear Portuguese. For A2, use concise Portuguese descriptions and keep key English section labels/titles. From B1 onward, use English descriptions. Keep lesson content itself in English unless the lesson's pedagogy calls for selective Portuguese support. Never translate lesson titles unnecessarily.
 Never include CRM data, teacher notes, private observations, or another student's information.
 Deploy automatically through GitHub Pages on push to main.
 -->
 <!doctype html>
-<html lang="en">
+<html lang="{{PAGE_LANGUAGE}}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172554">
@@ -57,19 +58,19 @@ footer{text-align:center;color:#778196;font-size:.82rem;margin-top:26px}
 
 <section class="card">
 <h2>📚 Your lessons</h2>
-<p class="muted">Revisit lesson topics, examples and useful language at your own pace.</p>
+<p class="muted">{{LESSONS_DESCRIPTION}}</p>
 {{LESSON_ITEMS_HTML}}
 </section>
 <section class="card">
 <h2>🧩 Interactive practice</h2>
-<p class="muted">Practise language from your lessons. Activities provide immediate feedback and an answer key where appropriate.</p>
+<p class="muted">{{PRACTICE_DESCRIPTION}}</p>
 <div class="grid">
 {{PRACTICE_ITEMS_HTML}}
 </div>
 </section>
 <section class="card">
 <h2>🌐 Useful links</h2>
-<p class="muted">Selected resources to support your English learning.</p>
+<p class="muted">{{LINKS_DESCRIPTION}}</p>
 {{RESOURCE_ITEMS_HTML}}
 </section>
 <footer>English Learning Space · {{BRAND_SIGNATURE}}</footer>
