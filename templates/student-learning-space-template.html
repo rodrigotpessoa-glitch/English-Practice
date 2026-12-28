@@ -33,6 +33,11 @@ a.text:hover{text-decoration:underline}
 .resource:first-of-type{border-top:0}
 .resource p{margin:4px 0;color:#667085;font-size:.92rem;line-height:1.5}
 footer{text-align:center;color:#778196;font-size:.82rem;margin-top:26px}
+
+.lab-card{background:linear-gradient(135deg,#123f46 0%,#176b70 100%);border:0;color:#fff}
+.lab-card h2{color:#fff}.lab-card>p{color:#e7f4f0;line-height:1.55}
+.lab-card .lab-kicker{font-size:.72rem;font-weight:800;letter-spacing:.13em;color:#f5d58a;margin-bottom:8px}
+.lab-card .lab-note{font-size:.9rem;opacity:.96}.lab-card a.btn{background:#f5d58a;color:#17383a;margin-top:4px}
 </style>
 </head>
 <body>
@@ -42,6 +47,14 @@ footer{text-align:center;color:#778196;font-size:.82rem;margin-top:26px}
 <h1>Welcome, {{STUDENT_NAME}}! 👋</h1>
 <p>{{WELCOME_DESCRIPTION}}</p>
 </header>
+<section class="card lab-card">
+  <div class="lab-kicker">OPTIONAL EXTRA PRACTICE</div>
+  <h2>🧪 English Learning Lab</h2>
+  <p>Explore interactive activities, everyday dialogues and listening practice from A0 to C1.</p>
+  <p class="lab-note">This is an optional extra. Your lessons and class-specific practice are available here, and you do not need to use the Lab.</p>
+  <a class="btn" href="https://english-learning-lab.ai.studio/" target="_blank" rel="noopener">Explore the Lab ↗</a>
+</section>
+
 <section class="card">
 <h2>📚 Your lessons</h2>
 <p class="muted">Revisit lesson topics, examples and useful language at your own pace.</p>
