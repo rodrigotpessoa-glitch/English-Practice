@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>My House, My Things &amp; Questions — Artur Practice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172033;font:16px system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:900px;margin:auto;padding:18px 14px 48px}header{background:#172554;color:#fff;padding:24px;border-radius:17px;margin-bottom:14px}header p{color:#dbeafe;line-height:1.5}.tag{font-size:.74rem;opacity:.85;text-transform:uppercase;letter-spacing:.1em}h1{font-size:clamp(1.5rem,5vw,2.2rem);margin:7px 0}.card{background:#fff;border:1px solid #e1e6f0;border-radius:14px;padding:18px;margin:13px 0}.muted{color:#667085;font-size:.93rem;line-height:1.5}.score{font-weight:750;color:#1d4ed8;margin-top:10px}.section-title{font-size:1.12rem;margin:0 0 7px}.q{padding:15px 0;border-top:1px solid #edf0f5}.q:first-child{border-top:0}.type{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#53658d;font-weight:750;margin-bottom:6px}.prompt{font-weight:650;line-height:1.5;margin-bottom:10px}.translation{font-size:.9rem;color:#667085;margin:-5px 0 10px}.opts{display:grid;gap:8px}button.opt{padding:11px 12px;border:1px solid #ccd4e2;background:#fff;border-radius:10px;text-align:left;font:inherit;color:inherit;cursor:pointer}button.opt:disabled{opacity:1;cursor:default}button.good{background:#eaf8ef;border-color:#16834a}button.bad{background:#fff0f0;border-color:#bd3333}input{width:100%;padding:11px 12px;border:1px solid #ccd4e2;border-radius:10px;font:inherit}.primary,.secondary{margin-top:8px;border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}.primary{background:#1d4ed8;color:#fff}.secondary{background:#e8edf5;color:#172033}.feedback{min-height:22px;margin-top:8px;font-size:.91rem;font-weight:600;line-height:1.4}.ok{color:#147a43}.no{color:#b42318}.key{background:#fafbfe;border:1px solid #d7deea;border-radius:10px;padding:13px}.key summary{font-weight:700;cursor:pointer}.key li{margin:8px 0;line-height:1.4}.foot{text-align:center;color:#778196;font-size:.82rem;margin:20px}@media(min-width:700px){.opts{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main class="wrap">
+<header><div class="tag">Independent Practice · A0 · 25 exercises</div><h1>🏠 My House, My Things &amp; Questions</h1><p>Practise household objects, rooms, colours, numbers, and <b>What, Where, Who</b> and <b>How many</b> questions.</p></header>
+<section class="card"><b>How to use this practice</b><p class="muted">Complete the five sections. Choose an answer or type a short sentence. You will receive immediate feedback. You can try again at any time. Your answers are not sent or stored.</p><p class="muted">Leia a pergunta com calma. Escolha ou escreva a resposta. Você verá uma explicação depois de cada tentativa.</p><div class="score" id="score">0 correct · 0 of 25 answered</div></section>
+<div id="app"></div>
+<section class="card"><h2 class="section-title">Answer key</h2><details class="key"><summary>Show all answers</summary><ol id="answers"></ol></details><button class="secondary" id="reset">Try again</button></section>
+<div class="foot">English Practice · Artur · No account required</div></main>
+<script>
+const groups=[
+{heading:"1. Multiple Choice",note:"Choose the best answer. / Escolha a melhor resposta.",items:[
+{type:"Multiple Choice",q:"What is this? 🪑",options:["A chair","A table","A sofa"],a:0,why:"A chair is something you sit on.",show:"It is a chair."},
+{type:"Multiple Choice",q:"Which room usually has a refrigerator?",options:["The kitchen","The bedroom","The bathroom"],a:0,why:"A refrigerator is usually in the kitchen.",show:"The refrigerator is in the kitchen."},
+{type:"Multiple Choice",q:"Where is the sofa?",options:["In the living room.","In the garage.","In the bathroom."],a:0,why:"The lesson connects a sofa with the living room.",show:"The sofa is in the living room."},
+{type:"Multiple Choice",q:"Choose a colour description.",options:["The door is brown.","The door is in the kitchen.","The door is a bedroom."],a:0,why:"Use a colour word after is to describe an object.",show:"The door is brown."},
+{type:"Multiple Choice",q:"How many chairs? 🪑🪑🪑",options:["There are three chairs.","There is three chairs.","They are three chair."],a:0,why:"Use There are with plural nouns.",show:"There are three chairs."}
+]},
+{heading:"2. Fill in the Gaps",note:"Type the missing word. / Digite a palavra que falta.",items:[
+{type:"Fill in the Gaps",q:"The bed is in the _____.",accepted:["bedroom"],why:"A bed is usually in the bedroom.",show:"The bed is in the bedroom."},
+{type:"Fill in the Gaps",q:"The refrigerator is in the _____.",accepted:["kitchen"],why:"A refrigerator is usually in the kitchen.",show:"The refrigerator is in the kitchen."},
+{type:"Fill in the Gaps",q:"_____ is the mirror? — It is in the bathroom.",accepted:["where"],why:"Use Where to ask about a place.",show:"Where is the mirror?"},
+{type:"Fill in the Gaps",q:"The _____ is in the living room. (🛋️)",accepted:["sofa","couch"],why:"Sofa and couch are both correct words.",show:"The sofa is in the living room."},
+{type:"Fill in the Gaps",q:"There are two _____. (🛏️🛏️)",accepted:["beds"],why:"Add -s to make the regular plural of bed.",show:"There are two beds."}
+]},
+{heading:"3. Find the Mistake",note:"Choose the corrected sentence. / Escolha a frase corrigida.",items:[
+{type:"Find the Mistake",q:"Where the chair is?",options:["Where is the chair?","What is the chair?","Where are the chair?"],a:0,why:"In this question, put is before the subject.",show:"Where is the chair?"},
+{type:"Find the Mistake",q:"The fridge are in the kitchen.",options:["The fridge is in the kitchen.","The fridge am in the kitchen.","The fridge be in the kitchen."],a:0,why:"Use is with one object: the fridge.",show:"The fridge is in the kitchen."},
+{type:"Find the Mistake",q:"Who is this object? — It is a lamp.",options:["What is this object? — It is a lamp.","Where is this object? — It is a lamp.","How many is this object? — It is a lamp."],a:0,why:"Use What to ask for the name of an object.",show:"What is this object? — It is a lamp."},
+{type:"Find the Mistake",q:"There is three chairs.",options:["There are three chairs.","There am three chairs.","There be three chairs."],a:0,why:"Use There are with a plural noun.",show:"There are three chairs."},
+{type:"Find the Mistake",q:"The bed is in the kitchen. Choose the usual room.",options:["The bed is in the bedroom.","The bed is in the garage.","The bed is in the bathroom."],a:0,why:"A bed is usually in the bedroom.",show:"The bed is in the bedroom."}
+]},
+{heading:"4. Sentence Transformation",note:"Write the new sentence. / Reescreva a frase como indicado.",items:[
+{type:"Sentence Transformation",q:"Make a question: The sofa is in the living room.",accepted:["Where is the sofa?"],why:"Start with Where, then is, then the object.",show:"Where is the sofa?"},
+{type:"Sentence Transformation",q:"Ask about the name of this object: It is a mirror.",accepted:["What is it?"],why:"Use What to ask for the object's name.",show:"What is it?"},
+{type:"Sentence Transformation",q:"Put the words in order: kitchen / The fridge / in / is / the.",accepted:["The fridge is in the kitchen."],why:"Use subject + is + in + the room.",show:"The fridge is in the kitchen."},
+{type:"Sentence Transformation",q:"Write a complete answer: In the bathroom. (Where is the mirror?)",accepted:["The mirror is in the bathroom."],why:"Begin with the object and give its location.",show:"The mirror is in the bathroom."},
+{type:"Sentence Transformation",q:"Put the words in order: three / chairs / There / are.",accepted:["There are three chairs."],why:"Use There are + number + plural noun.",show:"There are three chairs."}
+]},
+{heading:"5. Choose the Best Option",note:"Choose the best question or answer for the situation. / Escolha a melhor opção para a situação.",items:[
+{type:"Choose the Best Option",q:"You see a person in a family photo. You want to know who she is. What do you ask?",options:["Who is she?","Where is she?","How many is she?"],a:0,why:"Who asks about a person.",show:"Who is she?"},
+{type:"Choose the Best Option",q:"You want to know the number of windows in a house. What do you ask?",options:["How many windows are there?","Where are the windows?","What are the windows?"],a:0,why:"How many asks about quantity.",show:"How many windows are there?"},
+{type:"Choose the Best Option",q:"Someone asks “Where is the TV?” You can see it in the living room. What is the best answer?",options:["The TV is in the living room.","It is a television.","Who is the TV?"],a:0,why:"Give a complete answer with the room.",show:"The TV is in the living room."},
+{type:"Choose the Best Option",q:"You want to ask about a lamp's colour. Which question is best?",options:["What colour is the lamp?","Where is the lamp?","How many lamps?"],a:0,why:"Ask What colour to find out the colour.",show:"What colour is the lamp?"},
+{type:"Choose the Best Option",q:"You are describing your home. You have one kitchen. Which sentence is correct?",options:["There is one kitchen.","There are one kitchen.","Where is one kitchen?"],a:0,why:"Use There is with one singular room.",show:"There is one kitchen."}
+]}
+];
+{heading:"1. Multiple Choice",note:"Choose the best answer. / Escolha a melhor resposta.",items:[
+{type:"Multiple Choice",q:"What is this? 🛏️",options:["A bed","A desk","A pillow"],a:0,why:"A bed is where you sleep.",show:"It is a bed."},
+{type:"Multiple Choice",q:"Where is the pillow?",options:["On the bed.","Under the window.","Next to the desk."],a:0,why:"The lesson model is: The pillow is on the bed.",show:"The pillow is on the bed."},
+{type:"Multiple Choice",q:"What is this? 🧸",options:["A wardrobe","A toy","A window"],a:1,why:"A teddy bear is a toy.",show:"It is a toy."},
+{type:"Multiple Choice",q:"Where is the toy?",options:["Under the desk.","In the bed.","On the window."],a:0,why:"The practice sentence from the lesson is: The toy is under the desk.",show:"The toy is under the desk."},
+{type:"Multiple Choice",q:"_____ is the book?",options:["What","Where","Who"],a:1,why:"Use Where to ask about a place or position.",show:"Where is the book?"}
+]},
+{heading:"2. Fill in the Gaps",note:"Type the missing word. / Digite a palavra que falta.",items:[
+{type:"Fill in the Gaps",q:"The pillow is _____ the bed.",accepted:["on"],why:"Use on when one thing is on the surface of another.",show:"The pillow is on the bed."},
+{type:"Fill in the Gaps",q:"The toy is _____ the desk.",accepted:["under"],why:"Under means below something.",show:"The toy is under the desk."},
+{type:"Fill in the Gaps",q:"The wardrobe is _____ to the bed.",accepted:["next"],why:"The expression is next to = ao lado de.",show:"The wardrobe is next to the bed."},
+{type:"Fill in the Gaps",q:"_____ is this? — It is a pillow.",accepted:["what"],why:"Use What to ask about the name of an object.",show:"What is this? — It is a pillow."},
+{type:"Fill in the Gaps",q:"Where _____ the book? — It is on the desk.",accepted:["is"],why:"Use is with one object: the book.",show:"Where is the book? — It is on the desk."}
+]},
+{heading:"3. Find the Mistake",note:"Choose the correct sentence. / Escolha a frase corrigida.",items:[
+{type:"Find the Mistake",q:"The pillow are on the bed.",options:["The pillow is on the bed.","The pillow am on the bed.","The pillow be on the bed."],a:0,why:"Use is with one object: the pillow.",show:"The pillow is on the bed."},
+{type:"Find the Mistake",q:"Where the book is?",options:["Where does the book?","Where is the book?","What is the book?"],a:1,why:"In a Where question with is, put is before the subject.",show:"Where is the book?"},
+{type:"Find the Mistake",q:"The toy is under to the desk.",options:["The toy is next the desk.","The toy is under the desk.","The toy under is the desk."],a:1,why:"Use under without to.",show:"The toy is under the desk."},
+{type:"Find the Mistake",q:"What is the wardrobe? — It is next to the bed.",options:["Where is the wardrobe? — It is next to the bed.","What is the wardrobe? — It is a bed.","Who is the wardrobe? — It is next to the bed."],a:0,why:"The answer gives a position, so the question is Where is...?",show:"Where is the wardrobe? — It is next to the bed."},
+{type:"Find the Mistake",q:"The book are on the desk.",options:["The book am on the desk.","The book is on the desk.","The book be on the desk."],a:1,why:"Use is with the singular noun the book.",show:"The book is on the desk."}
+]},
+{heading:"4. Sentence Transformation",note:"Write the new sentence. / Reescreva a frase como indicado.",items:[
+{type:"Sentence Transformation",q:"Make a question: The book is on the desk.",accepted:["Where is the book?"],why:"Start with Where, then is, then the object.",show:"Where is the book?"},
+{type:"Sentence Transformation",q:"Make a question: It is a pillow. (Ask about the object.)",accepted:["What is it?"],"why":"Use What to ask for the name of an object.",show:"What is it?"},
+{type:"Sentence Transformation",q:"Put the words in order: is / The toy / under / the desk.",accepted:["The toy is under the desk."],why:"Use subject + is + position + the + object.",show:"The toy is under the desk."},
+{type:"Sentence Transformation",q:"Change to a complete answer: On the bed. (Question: Where is the pillow?)",accepted:["The pillow is on the bed."],why:"Start with the object: The pillow is...",show:"The pillow is on the bed."},
+{type:"Sentence Transformation",q:"Put the words in order: the bed / next to / is / The wardrobe.",accepted:["The wardrobe is next to the bed."],why:"Use subject + is + next to + the place.",show:"The wardrobe is next to the bed."}
+]},
+{heading:"5. Choose the Best Option",note:"Choose the best question or answer for the situation. / Escolha a melhor opção para a situação.",items:[
+{type:"Choose the Best Option",q:"You point to a desk. You want to know its name. What do you ask?",options:["Where is this?","What is this?","Who is this?"],a:1,why:"What is this? asks for the name of an object.",show:"What is this?"},
+{type:"Choose the Best Option",q:"Your friend asks: “Where is the book?” You can see it on the desk. What do you say?",options:["It is a book.","The book is on the desk.","What is the book?"],a:1,why:"Give a complete answer with the object's position.",show:"The book is on the desk."},
+{type:"Choose the Best Option",q:"You want to ask about the position of the wardrobe. Which question is best?",options:["What is the wardrobe?","Where is the wardrobe?","Who is the wardrobe?"],a:1,why:"Where asks about a place or position.",show:"Where is the wardrobe?"},
+{type:"Choose the Best Option",q:"The toy is below the desk. Which sentence describes the position?",options:["The toy is on the desk.","The toy is next to the desk.","The toy is under the desk."],a:2,why:"Under means below.",show:"The toy is under the desk."},
+{type:"Choose the Best Option",q:"You want to say that the bed is beside the window. Which sentence is correct?",options:["The bed is next to the window.","The bed is under the window.","The bed is in the window."],a:0,why:"Next to means beside or ao lado de.",show:"The bed is next to the window."}
+]}
+];
+const app=document.getElementById("app"),answers=document.getElementById("answers");
+let answered=0,correct=0;
+function norm(s){return s.toLowerCase().trim().replace(/[.!?]/g,"").replace(/\s+/g," ")}
+function update(){document.getElementById("score").textContent=correct+" correct · "+answered+" of 25 answered"}
+function mark(el,ok,why,show){const box=el.closest(".q");box.querySelectorAll("button,input").forEach(x=>x.disabled=true);answered++;if(ok)correct++;const f=box.querySelector(".feedback");f.className="feedback "+(ok?"ok":"no");f.textContent=(ok?"✓ Correct! ":"Not quite. ")+why+" Model: "+show;update()}
+let n=0;
+groups.forEach(g=>{const card=document.createElement("section");card.className="card";card.innerHTML="<h2 class='section-title'></h2><p class='muted'></p>";card.querySelector("h2").textContent=g.heading;card.querySelector("p").textContent=g.note;g.items.forEach(item=>{n++;const q=document.createElement("div");q.className="q";const type=document.createElement("div");type.className="type";type.textContent=item.type+" · "+n+"/25";const prompt=document.createElement("div");prompt.className="prompt";prompt.textContent=item.q;q.append(type,prompt);if(item.options){const opts=document.createElement("div");opts.className="opts";item.options.forEach((op,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+i)+". "+op;b.onclick=()=>{opts.querySelectorAll("button").forEach((x,j)=>{x.disabled=true;if(j===item.a)x.classList.add("good")});if(i!==item.a)b.classList.add("bad");mark(b,i===item.a,item.why,item.show)};opts.append(b)});q.append(opts)}else{const input=document.createElement("input");input.placeholder="Type your answer here";input.setAttribute("aria-label","Your answer");const check=document.createElement("button");check.className="primary";check.textContent="Check answer";const feedback=document.createElement("div");feedback.className="feedback";check.onclick=()=>{const val=norm(input.value);const ok=item.accepted.some(a=>norm(a)===val);mark(check,ok,item.why,item.show)};q.append(input,check)}const fb=document.createElement("div");fb.className="feedback";q.append(fb);card.append(q);const li=document.createElement("li");li.textContent=item.show;answers.append(li)});app.append(card)});
+document.getElementById("reset").onclick=()=>location.reload();update();
+</script></body></html>
