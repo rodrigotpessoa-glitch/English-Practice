@@ -51,42 +51,6 @@ const groups=[
 {type:"Choose the Best Option",q:"You are describing your home. You have one kitchen. Which sentence is correct?",options:["There is one kitchen.","There are one kitchen.","Where is one kitchen?"],a:0,why:"Use There is with one singular room.",show:"There is one kitchen."}
 ]}
 ];
-{heading:"1. Multiple Choice",note:"Choose the best answer. / Escolha a melhor resposta.",items:[
-{type:"Multiple Choice",q:"What is this? 🛏️",options:["A bed","A desk","A pillow"],a:0,why:"A bed is where you sleep.",show:"It is a bed."},
-{type:"Multiple Choice",q:"Where is the pillow?",options:["On the bed.","Under the window.","Next to the desk."],a:0,why:"The lesson model is: The pillow is on the bed.",show:"The pillow is on the bed."},
-{type:"Multiple Choice",q:"What is this? 🧸",options:["A wardrobe","A toy","A window"],a:1,why:"A teddy bear is a toy.",show:"It is a toy."},
-{type:"Multiple Choice",q:"Where is the toy?",options:["Under the desk.","In the bed.","On the window."],a:0,why:"The practice sentence from the lesson is: The toy is under the desk.",show:"The toy is under the desk."},
-{type:"Multiple Choice",q:"_____ is the book?",options:["What","Where","Who"],a:1,why:"Use Where to ask about a place or position.",show:"Where is the book?"}
-]},
-{heading:"2. Fill in the Gaps",note:"Type the missing word. / Digite a palavra que falta.",items:[
-{type:"Fill in the Gaps",q:"The pillow is _____ the bed.",accepted:["on"],why:"Use on when one thing is on the surface of another.",show:"The pillow is on the bed."},
-{type:"Fill in the Gaps",q:"The toy is _____ the desk.",accepted:["under"],why:"Under means below something.",show:"The toy is under the desk."},
-{type:"Fill in the Gaps",q:"The wardrobe is _____ to the bed.",accepted:["next"],why:"The expression is next to = ao lado de.",show:"The wardrobe is next to the bed."},
-{type:"Fill in the Gaps",q:"_____ is this? — It is a pillow.",accepted:["what"],why:"Use What to ask about the name of an object.",show:"What is this? — It is a pillow."},
-{type:"Fill in the Gaps",q:"Where _____ the book? — It is on the desk.",accepted:["is"],why:"Use is with one object: the book.",show:"Where is the book? — It is on the desk."}
-]},
-{heading:"3. Find the Mistake",note:"Choose the correct sentence. / Escolha a frase corrigida.",items:[
-{type:"Find the Mistake",q:"The pillow are on the bed.",options:["The pillow is on the bed.","The pillow am on the bed.","The pillow be on the bed."],a:0,why:"Use is with one object: the pillow.",show:"The pillow is on the bed."},
-{type:"Find the Mistake",q:"Where the book is?",options:["Where does the book?","Where is the book?","What is the book?"],a:1,why:"In a Where question with is, put is before the subject.",show:"Where is the book?"},
-{type:"Find the Mistake",q:"The toy is under to the desk.",options:["The toy is next the desk.","The toy is under the desk.","The toy under is the desk."],a:1,why:"Use under without to.",show:"The toy is under the desk."},
-{type:"Find the Mistake",q:"What is the wardrobe? — It is next to the bed.",options:["Where is the wardrobe? — It is next to the bed.","What is the wardrobe? — It is a bed.","Who is the wardrobe? — It is next to the bed."],a:0,why:"The answer gives a position, so the question is Where is...?",show:"Where is the wardrobe? — It is next to the bed."},
-{type:"Find the Mistake",q:"The book are on the desk.",options:["The book am on the desk.","The book is on the desk.","The book be on the desk."],a:1,why:"Use is with the singular noun the book.",show:"The book is on the desk."}
-]},
-{heading:"4. Sentence Transformation",note:"Write the new sentence. / Reescreva a frase como indicado.",items:[
-{type:"Sentence Transformation",q:"Make a question: The book is on the desk.",accepted:["Where is the book?"],why:"Start with Where, then is, then the object.",show:"Where is the book?"},
-{type:"Sentence Transformation",q:"Make a question: It is a pillow. (Ask about the object.)",accepted:["What is it?"],"why":"Use What to ask for the name of an object.",show:"What is it?"},
-{type:"Sentence Transformation",q:"Put the words in order: is / The toy / under / the desk.",accepted:["The toy is under the desk."],why:"Use subject + is + position + the + object.",show:"The toy is under the desk."},
-{type:"Sentence Transformation",q:"Change to a complete answer: On the bed. (Question: Where is the pillow?)",accepted:["The pillow is on the bed."],why:"Start with the object: The pillow is...",show:"The pillow is on the bed."},
-{type:"Sentence Transformation",q:"Put the words in order: the bed / next to / is / The wardrobe.",accepted:["The wardrobe is next to the bed."],why:"Use subject + is + next to + the place.",show:"The wardrobe is next to the bed."}
-]},
-{heading:"5. Choose the Best Option",note:"Choose the best question or answer for the situation. / Escolha a melhor opção para a situação.",items:[
-{type:"Choose the Best Option",q:"You point to a desk. You want to know its name. What do you ask?",options:["Where is this?","What is this?","Who is this?"],a:1,why:"What is this? asks for the name of an object.",show:"What is this?"},
-{type:"Choose the Best Option",q:"Your friend asks: “Where is the book?” You can see it on the desk. What do you say?",options:["It is a book.","The book is on the desk.","What is the book?"],a:1,why:"Give a complete answer with the object's position.",show:"The book is on the desk."},
-{type:"Choose the Best Option",q:"You want to ask about the position of the wardrobe. Which question is best?",options:["What is the wardrobe?","Where is the wardrobe?","Who is the wardrobe?"],a:1,why:"Where asks about a place or position.",show:"Where is the wardrobe?"},
-{type:"Choose the Best Option",q:"The toy is below the desk. Which sentence describes the position?",options:["The toy is on the desk.","The toy is next to the desk.","The toy is under the desk."],a:2,why:"Under means below.",show:"The toy is under the desk."},
-{type:"Choose the Best Option",q:"You want to say that the bed is beside the window. Which sentence is correct?",options:["The bed is next to the window.","The bed is under the window.","The bed is in the window."],a:0,why:"Next to means beside or ao lado de.",show:"The bed is next to the window."}
-]}
-];
 const app=document.getElementById("app"),answers=document.getElementById("answers");
 let answered=0,correct=0;
 function norm(s){return s.toLowerCase().trim().replace(/[.!?]/g,"").replace(/\s+/g," ")}
